@@ -368,7 +368,7 @@ def build_atlas(cfg):
 def build_list(section, title, intro, built, empty):
     social.card(section, title)
     lines = ["---", f"title: {q(title)}", *social.metadata(section, q(intro), q(title)),
-             "---", "", f"![](../{social.plate(section)}){{.plate .nolightbox}}", "", intro, ""]
+             "---", "", f"![](../{social.plate(section)}){{.plate .nolightbox}}", ""]
     if not built:
         lines.append(empty)
     for b in built:
