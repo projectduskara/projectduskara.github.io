@@ -1,0 +1,39 @@
+---
+pagetitle: "Project Duskara"
+title-block-style: none
+toc: false
+---
+
+::: {.frontispiece}
+![](assets/logo.png){.fp-mark .nolightbox fig-alt="Duskara"}
+
+[Project Duskara]{.fp-title}
+
+[A World in the Eternal Twilight]{.fp-subtitle}
+:::
+
+Duskara turns one face always to its red star. The day side burns, the night side freezes, and between them runs the twilight belt, about 300 kilometres wide. Some eight hundred years ago the colony ship *Stellar Horizon* came down there in an emergency landing. Its settlers from East and West Africa and its Asian crew built a civilization along one arc of the belt, some 6,000 kilometres long: the Living Edge, *Daŋa-Hai*.
+
+The wind never stops and the deep rock is warm, so energy is plentiful. Matter is not: every machine is made to last, and the cities and the Whisper Roads belong to many generations. Water passes through and must be held. Some people are born with gifts that nobody can explain: they sense heat, work the weather, find water, or bond with the native animals. In the caves of the night side the Deepkin keep their own way of life.
+
+Project Duskara is an open setting. The books are free to read, download and reuse under CC BY-SA 4.0.
+
+::: {.doors}
+::: {.door}
+### [The World](world/index.qmd)
+
+The Compendium, the Gazetteer, the Daybook of everyday life, the Language Handbook and the Twilight Codex, chapter by chapter.
+:::
+
+::: {.door}
+### [Atlas](atlas/index.qmd)
+
+Duskara Illustrated: the map sheets of the Living Edge and the plates of houses and settlements.
+:::
+
+::: {.door}
+### [Fiction](fiction/index.qmd)
+
+Novels set on Duskara, published whole when they are complete.
+:::
+:::

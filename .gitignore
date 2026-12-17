@@ -1,0 +1,12 @@
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+# The books repo, cloned by the build
+/upstream/
+# Written by scripts/build_pages.py
+/_sidebars.yml
+/fonts/
+/world/
+/fiction/
+/atlas/
+/downloads.qmd

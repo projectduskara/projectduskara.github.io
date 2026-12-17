@@ -1,0 +1,19 @@
+---
+title: "About"
+---
+
+Project Duskara is an original science fiction setting by Roberto Bisceglie: a planetary romance in the line of Darkover and Pern, read through Ursula Le Guin's anthropology, with a solarpunk outlook.
+
+## The books
+
+The **Compendium** is the reference for everything else. The companion books go into detail where the Compendium stays general: the **Gazetteer** for places, the **Daybook** for everyday life, the **Language Handbook** and the **Names Guidelines** for Duskaran Creole. The **Fragments of the Twilight Codex** are records and stories as the Duskarans themselves keep them. **Duskara Illustrated** collects the map sheets and the plates.
+
+All the books change over time. Each page shows the version it comes from, and every version stays available on the [releases page](https://github.com/projectduskara/projectduskara/releases).
+
+## How the books are made
+
+The books are written with the help of AI tools, under the author's direction and with the author's decisions on every point of the setting.
+
+## Contact
+
+[GitHub](https://github.com/projectduskara/projectduskara)

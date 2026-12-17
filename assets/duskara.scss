@@ -1,0 +1,160 @@
+/*-- scss:defaults --*/
+
+// Duskara trade dress, as in the books (typst-template.typ and _brand.yml of the sources):
+// parchment page, charcoal text, no colour accent; Pretoria for titles and chapter titles,
+// Rakkas for section headings, Maitree for the text; tables without rules, with grey bands;
+// thin grey rules.
+$parchment: #f8f5ef;
+$charcoal: #333333;
+$ink: #222222;
+$rule: #9a9a9a;
+$band: #f0f0f0;            // luma(240), the band of the tables
+$quiet: #6b6b6b;
+
+$body-bg: $parchment;
+$body-color: $charcoal;
+$primary: $ink;
+$secondary: $quiet;
+$link-color: $ink;
+$link-decoration: underline;
+$link-hover-color: #000000;
+
+$font-family-base: "Maitree", Georgia, serif;
+$font-family-sans-serif: "Maitree", Georgia, serif;
+$headings-font-family: "Rakkas", Georgia, serif;
+$headings-font-weight: 400;
+$headings-color: $ink;
+$font-size-base: 1.05rem;
+$line-height-base: 1.7;
+
+$navbar-bg: $parchment;
+$navbar-fg: $ink;
+$navbar-hl: #000000;
+$footer-bg: $parchment;
+$footer-fg: $quiet;
+
+$sidebar-bg: $parchment;
+$sidebar-fg: $charcoal;
+$sidebar-hl: #000000;
+$border-color: #d9d4ca;
+$code-bg: $band;
+$table-border-color: transparent;
+$hr-border-color: $rule;
+
+/*-- scss:rules --*/
+
+// The rule under the navbar and over the footer, like the rule over the page number
+.navbar { border-bottom: 0.5px solid $rule; box-shadow: none; }
+.nav-footer { border-top: 0.5px solid $rule; }
+.navbar-title { font-family: "Pretoria", "Rakkas", Georgia, serif; font-weight: 700; font-size: 1.35rem; }
+.navbar .nav-link { font-family: "Rakkas", Georgia, serif; font-size: 1.05rem; }
+.navbar-logo { max-height: 34px; }
+
+// Text: justified, as in the books
+main.content { max-width: 44rem; }
+main.content p, main.content li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+// Page titles are chapter titles: Pretoria, as level 1 headings in the books
+.quarto-title h1.title, h1 {
+  font-family: "Pretoria", "Rakkas", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.quarto-title h1.title { margin-top: 1.5rem; margin-bottom: 0.25rem; }
+.quarto-title .subtitle {
+  font-family: "Maitree", Georgia, serif;
+  font-size: 1rem;
+  color: $quiet;
+  font-style: italic;
+}
+h2 { font-family: "Rakkas", Georgia, serif; font-size: 1.75rem; border-bottom: none; margin-top: 2.2rem; }
+h3 { font-family: "Rakkas", Georgia, serif; font-size: 1.4rem; margin-top: 1.8rem; }
+h4, h5, h6 { font-family: "Maitree", Georgia, serif; font-weight: 700; }
+
+hr { border-top: 0.5px solid $rule; opacity: 1; }
+
+blockquote {
+  border-left: 0.5px solid $rule;
+  color: $charcoal;
+  font-style: italic;
+}
+
+// Tables: no rules, bold header, grey band on odd rows
+table, .table {
+  --bs-table-bg: transparent;
+  border: none;
+  font-size: 0.95rem;
+  th { font-weight: 700; border: none; }
+  td { border: none; }
+  > tbody > tr:nth-child(odd) > * { background-color: $band; }
+  > :not(caption) > * > * { border-bottom-width: 0; }
+}
+
+// Frontispiece: the title page of the books (logo, title, subtitle, version)
+.frontispiece {
+  text-align: center;
+  margin: 2.5rem 0 2rem;
+  img.fp-mark { width: 88px; height: auto; margin-bottom: 1.5rem; }
+  .fp-title {
+    font-family: "Pretoria", "Rakkas", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    line-height: 1.15;
+    color: $ink;
+    margin: 0 0 0.6rem;
+  }
+  .fp-subtitle {
+    font-family: "Pretoria", "Rakkas", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    color: $ink;
+    margin: 0 0 0.6rem;
+  }
+  .fp-title, .fp-subtitle, .fp-version { display: block; }
+  .fp-version { font-size: 0.9rem; color: $quiet; }
+}
+main.content .frontispiece p { text-align: center; }
+
+.book-downloads {
+  border-top: 0.5px solid $rule;
+  border-bottom: 0.5px solid $rule;
+  padding: 0.6rem 0;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+main.content .book-downloads p, main.content .latest-change p { text-align: center; margin: 0; }
+
+.latest-change { color: $quiet; font-size: 0.95rem; text-align: center; }
+
+.atlas-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+  p { margin: 0; }
+  img { width: 100%; border: 0.5px solid $rule; }
+}
+
+// Home page
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0 1rem;
+  .door {
+    border-top: 0.5px solid $rule;
+    padding-top: 0.75rem;
+    h3 { margin-top: 0; }
+    h3 a { color: $ink; text-decoration: none; }
+
+  }
+}
+
+// Sidebar of the books
+.sidebar-navigation .sidebar-item-text { font-size: 0.95rem; }
+.sidebar-title { font-family: "Pretoria", "Rakkas", Georgia, serif; font-weight: 700; }
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-family: "Rakkas", Georgia, serif; }
+
+main.content .doors p { text-align: left; hyphens: manual; }

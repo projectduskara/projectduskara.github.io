@@ -1,0 +1,70 @@
+# The books of the site. scripts/build_pages.py reads this file.
+#
+# id       the name of the publication; also the release tag prefix (<id>-v<version>)
+# source   the Markdown file in the sources of projectduskara/projectduskara, which the build
+#          checks out in upstream/
+# slug     the folder of the book on the site
+# split    where a book is cut into pages:
+#            1      one page for each level-1 heading
+#            2      one page for each level-2 heading (books with no level-1 headings)
+#            parts  one page for each level-1 heading, and one page for each level-2
+#                   heading under a level-1 heading that starts with "Part " (novels)
+# blurb    one line for the book lists
+#
+# A book whose source is missing is left out of the site. A novel shows on the
+# site only after the private repo publishes its manuscript.
+
+world:
+  - id: duskara_compendium
+    source: upstream/sources/duskara_compendium/duskara_compendium.md
+    slug: compendium
+    split: 1
+    blurb: The setting book. How the planet, its people and their institutions work.
+
+  - id: duskaran_gazetteer
+    source: upstream/sources/worldbuilding/duskaran_gazetteer.md
+    slug: gazetteer
+    split: 1
+    blurb: The places of the Living Edge, with distances, roads, wind and storms.
+
+  - id: duskaran_daybook
+    source: upstream/sources/worldbuilding/duskaran_daybook.md
+    slug: daybook
+    split: 1
+    blurb: Everyday life. Light, food, manners, rites, public life and courtship.
+
+  - id: duskaran_language_handbook
+    source: upstream/sources/worldbuilding/duskaran_language_handbook.md
+    slug: language
+    split: 1
+    blurb: Duskaran Creole. Sounds, grammar and vocabulary.
+
+  - id: duskaran_names_guidelines
+    source: upstream/sources/worldbuilding/duskaran_names_guidelines.md
+    slug: names
+    split: 1
+    blurb: How a Duskaran name is made, and what it tells about a person.
+
+  - id: fragments_of_the_twilight_codex
+    source: upstream/sources/fragments_of_the_twilight_codex/fragments_of_the_twilight_codex.md
+    slug: twilight-codex
+    split: 2
+    blurb: In-world records, myths and songs, as the Archivists keep them.
+
+fiction:
+  - id: the_weight_of_wind
+    source: upstream/sources/fiction/the_weight_of_wind/the_weight_of_wind.md
+    slug: the-weight-of-wind
+    split: parts
+    blurb: A river town and the weatherworking guild house above it live through a Storm Phase.
+
+  - id: the_shape_of_wings
+    source: upstream/sources/fiction/the_shape_of_wings/the_shape_of_wings.md
+    slug: the-shape-of-wings
+    split: parts
+    blurb: A Beastwalker of Birni mourns his wind serpent.
+
+illustrated:
+  id: duskara_illustrated
+  folder: upstream/sources/duskara_illustrated
+  slug: atlas

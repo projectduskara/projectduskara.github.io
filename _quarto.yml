@@ -1,0 +1,67 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - about.qmd
+    - license.qmd
+    - downloads.qmd
+    - world/**/*.qmd
+    - fiction/**/*.qmd
+    - atlas/**/*.qmd
+  resources:
+    - fonts/*.ttf
+
+# One sidebar for each book, written by scripts/build_pages.py
+metadata-files:
+  - _sidebars.yml
+
+website:
+  title: "Project Duskara"
+  description: "A world in the twilight belt of a tidally locked planet. Setting books and novels, free under CC BY-SA 4.0."
+  site-url: "https://www.projectduskara.com"
+  repo-url: "https://github.com/projectduskara/projectduskara"
+  favicon: assets/favicon.png
+  page-navigation: true
+  bread-crumbs: true
+  search:
+    location: navbar
+    type: overlay
+
+  navbar:
+    logo: assets/logo.png
+    logo-alt: "Project Duskara"
+    title: "Project Duskara"
+    left:
+      - text: "The World"
+        href: world/index.qmd
+      - text: "Atlas"
+        href: atlas/index.qmd
+      - text: "Fiction"
+        href: fiction/index.qmd
+      - text: "Downloads"
+        href: downloads.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/projectduskara/projectduskara
+        aria-label: GitHub
+
+  page-footer:
+    left: "Project Duskara © Roberto Bisceglie. Released under [CC BY-SA 4.0](/license.html)."
+    right: "Built with [Quarto](https://quarto.org)"
+
+lang: en
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/duskara.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    smooth-scroll: true
+    anchor-sections: true
+    lightbox: auto
+    include-in-header: assets/fonts.html

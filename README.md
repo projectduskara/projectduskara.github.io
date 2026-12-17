@@ -1,0 +1,36 @@
+# www.projectduskara.com
+
+The website of Project Duskara, built with Quarto and published on GitHub Pages.
+
+The texts are not here: they live in [projectduskara/projectduskara](https://github.com/projectduskara/projectduskara), which also makes the releases (PDF, EPUB, ODT, Markdown). The build clones that repo into `upstream/` and makes the pages from its `sources/`.
+
+```
+books.yml                which books go on the site, and how each one is cut into pages
+scripts/build_pages.py   makes the chapter pages, the sidebars, the downloads and atlas pages
+_quarto.yml, *.qmd       the site: home, about, license
+assets/                  trade dress of the site (duskara.scss, fonts.html), logo
+```
+
+## When the site is rebuilt
+
+- on every push to `main` of this repo;
+- when the release workflow of the books repo ends (a `books-released` signal);
+- every night at 03:17 UTC;
+- by hand: Actions > Publish Website > Run workflow.
+
+## Build locally
+
+Needs Quarto, Python with `pyyaml` and `pillow`, and `pdftoppm` (poppler) for the atlas previews.
+
+```bash
+git clone --depth 1 https://github.com/projectduskara/projectduskara upstream
+python3 scripts/build_pages.py
+quarto preview
+```
+
+## Setup on GitHub
+
+1. Settings > Pages > Build and deployment: source **GitHub Actions**.
+2. Settings > Pages > Custom domain: `www.projectduskara.com`, then **Enforce HTTPS**.
+3. At the domain registrar: a `CNAME` record `www` to `projectduskara.github.io`, and the apex `projectduskara.com` to the GitHub Pages addresses (A records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153).
+4. For the signal from the books repo: in projectduskara/projectduskara, add the secret `SITE_DISPATCH_TOKEN`, a fine-grained token with **Contents: read and write** on this repo. Without it the site still updates every night.
