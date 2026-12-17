@@ -18,7 +18,7 @@ anchor-sections: false
 
 On Duskara, if you face the light, you have the wind at your back.
 
-[Explore the world](world/index.qmd){.start} [Open the atlas →](atlas/index.qmd)
+[Explore the world](world/index.qmd){.start} [Open the atlas →](atlas/index.qmd) · [Visit the gallery →](gallery.qmd)
 :::
 :::
 

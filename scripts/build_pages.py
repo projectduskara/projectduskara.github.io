@@ -6,6 +6,7 @@ The books repo must be checked out in upstream/ (see README). Run this script be
 
   world/<slug>/, fiction/<slug>/   one page for each chapter, and an index page for each book
   world/index.qmd, fiction/index.qmd
+  gallery.qmd, assets/gallery/     illustrated gallery and WebP previews from gallery.yml
   downloads.qmd                    every book with its version and its files
   atlas/index.qmd                  Duskara Illustrated, with previews of some pages (needs pdftoppm)
   _sidebars.yml                    one sidebar for each book (merged into _quarto.yml)
@@ -25,6 +26,7 @@ from pathlib import Path
 import yaml
 
 import social
+import gallery
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "projectduskara/projectduskara"
@@ -409,6 +411,7 @@ def copy_fonts():
 def main():
     copy_fonts()
     social.card("duskara", "Project Duskara")
+    gallery.build()
     cfg = yaml.safe_load((ROOT / "books.yml").read_text(encoding="utf-8"))
     world = [b for b in (build_book(x, "world") for x in cfg.get("world", [])) if b]
     fiction = [b for b in (build_book(x, "fiction") for x in cfg.get("fiction", [])) if b]
