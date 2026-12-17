@@ -34,7 +34,7 @@ website:
     card-style: summary_large_image
     image: /assets/social/duskara.jpg
   repo-url: "https://github.com/projectduskara/projectduskara"
-  favicon: assets/favicon.png
+  favicon: assets/logo.svg
   page-navigation: true
   bread-crumbs: true
   search:
@@ -42,7 +42,7 @@ website:
     type: overlay
 
   navbar:
-    logo: assets/logo.png
+    logo: assets/logo.svg
     logo-alt: "Project Duskara"
     title: "Project Duskara"
     left:
