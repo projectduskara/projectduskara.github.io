@@ -381,6 +381,7 @@ def build_downloads(world, fiction, atlas):
     lines = [
         "---",
         "title: Downloads",
+        "css: assets/downloads.css",
         "description: Read offline or adapt the books of Project Duskara. Find current editions and earlier releases.",
         "---",
         "",

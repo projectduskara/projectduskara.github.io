@@ -1,0 +1,51 @@
+/* Loaded only by Downloads. Keep dates and individual formats intact. */
+main .table td {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+main .table td:nth-child(2),
+main .table td:nth-child(3),
+main .table td:last-child a {
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 48rem) {
+  main .table, main .table tbody { display: block; }
+  main .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  main .table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  main .table tbody td {
+    padding: .2rem .65rem;
+    font-size: .85rem;
+  }
+  main .table tbody td:first-child {
+    flex: 0 0 100%;
+    padding-top: .8rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  main .table tbody td:nth-child(2)::before { content: "Version "; }
+  main .table tbody td:nth-child(3)::before { content: "Updated "; }
+  main .table tbody td:nth-child(3) { flex-grow: 1; }
+  /* Use spacing instead of the inline separators when links wrap. */
+  main .table tbody td:last-child {
+    flex: 0 0 100%;
+    padding-bottom: .6rem;
+    font-size: 0;
+  }
+  main .table tbody td:last-child a {
+    display: inline-block;
+    font-size: .95rem;
+    padding: .55rem 0;
+    margin-right: .9rem;
+  }
+}
