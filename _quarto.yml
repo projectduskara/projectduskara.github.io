@@ -68,6 +68,7 @@ format:
   html:
     theme:
       light: [cosmo, assets/duskara.scss]
+      dark: [cosmo, assets/duskara.scss, assets/night.scss]
     toc: true
     toc-depth: 3
     toc-title: "On this page"
