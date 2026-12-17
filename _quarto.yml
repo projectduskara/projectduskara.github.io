@@ -19,7 +19,7 @@ metadata-files:
 website:
   title: "Project Duskara"
   description: "A world in the twilight belt of a tidally locked planet. Setting books and novels, free under CC BY-SA 4.0."
-  site-url: "https://www.projectduskara.com"
+  site-url: "https://projectduskara.com"
   repo-url: "https://github.com/projectduskara/projectduskara"
   favicon: assets/favicon.png
   page-navigation: true

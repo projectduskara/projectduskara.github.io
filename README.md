@@ -1,4 +1,4 @@
-# www.projectduskara.com
+# projectduskara.com
 
 The website of Project Duskara, built with Quarto and published on GitHub Pages.
 
@@ -31,6 +31,6 @@ quarto preview
 ## Setup on GitHub
 
 1. Settings > Pages > Build and deployment: source **GitHub Actions**.
-2. Settings > Pages > Custom domain: `www.projectduskara.com`, then **Enforce HTTPS**.
-3. At the domain registrar: a `CNAME` record `www` to `projectduskara.github.io`, and the apex `projectduskara.com` to the GitHub Pages addresses (A records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153).
+2. Settings > Pages > Custom domain: `projectduskara.com`, then **Enforce HTTPS** when GitHub has issued the certificate.
+3. In the DNS (Cloudflare, records set to "DNS only", not proxied): a `CNAME` record `www` to `projectduskara.github.io` (GitHub then redirects www to the apex), and the apex `projectduskara.com` to the GitHub Pages addresses (A records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153).
 4. For the signal from the books repo: in projectduskara/projectduskara, add the secret `SITE_DISPATCH_TOKEN`, a fine-grained token with **Contents: read and write** on this repo. Without it the site still updates every night.
