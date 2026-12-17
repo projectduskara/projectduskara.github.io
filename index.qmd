@@ -1,39 +1,84 @@
 ---
-pagetitle: "Project Duskara"
+pagetitle: Project Duskara
+description: "On Duskara, if you face the light, you have the wind at your back. Explore the maps, books and stories of the Living Edge."
 title-block-style: none
+page-layout: full
 toc: false
+anchor-sections: false
 ---
 
-::: {.frontispiece}
-![](assets/logo.png){.fp-mark .nolightbox fig-alt="Duskara"}
+::: {.edge}
+::: {.horizon}
+![](assets/art/edge.jpg){.nolightbox .panorama fig-alt="Two travellers above a river valley in the copper light of Duskara."}
 
-[Project Duskara]{.fp-title}
+::: {.mast}
+[An open science fiction setting]{.rubric}
 
-[A World in the Eternal Twilight]{.fp-subtitle}
+# Project Duskara
+
+On Duskara, if you face the light, you have the wind at your back.
+
+[Explore the world](world/index.qmd){.start} [Open the atlas →](atlas/index.qmd)
+:::
 :::
 
-Duskara turns one face always to its red star. The day side burns, the night side freezes, and between them runs the twilight belt, about 300 kilometres wide. Some eight hundred years ago the colony ship *Stellar Horizon* came down there in an emergency landing. Its settlers from East and West Africa and its Asian crew built a civilization along one arc of the belt, some 6,000 kilometres long: the Living Edge, *Daŋa-Hai*.
+::: {.arrival}
+::: {.story}
+[Daŋa-Hai]{.rubric}
 
-The wind never stops and the deep rock is warm, so energy is plentiful. Matter is not: every machine is made to last, and the cities and the Whisper Roads belong to many generations. Water passes through and must be held. Some people are born with gifts that nobody can explain: they sense heat, work the weather, find water, or bond with the native animals. In the caves of the night side the Deepkin keep their own way of life.
+## The Living Edge
 
-Project Duskara is an open setting. The books are free to read, download and reuse under CC BY-SA 4.0.
+In the towns of the heartland, the front door faces the light. A brush hangs beside it. Before you step inside, you brush the dust from your coat and hair.
 
-::: {.doors}
-::: {.door}
-### [The World](world/index.qmd)
-
-The Compendium, the Gazetteer, the Daybook of everyday life, the Language Handbook and the Twilight Codex, chapter by chapter.
+Eight hundred years ago, a ship from Earth made an emergency landing on a planet where the sun never moves. Forty million descendants of the *Stellar Horizon* now live in the twilight belt and beneath the ice of the night side.
 :::
 
-::: {.door}
-### [Atlas](atlas/index.qmd)
+::: {.route}
+[The settled arc · 6,000 km]{.rubric}
 
-Duskara Illustrated: the map sheets of the Living Edge and the plates of houses and settlements.
+![](assets/art/arc.svg){.nolightbox fig-alt="From north to south, Cheŋ-Jiwe at 175 kilometres, Birni at 3,000 and Bwawa-Isha at 5,880."}
+
+[Follow the Whisper Road in the Gazetteer →](world/gazetteer/index.qmd)
+:::
 :::
 
-::: {.door}
-### [Fiction](fiction/index.qmd)
+::: {.paths}
+::: {.path}
+![](assets/art/court.jpg){.nolightbox}
 
-Novels set on Duskara, published whole when they are complete.
+## [The World](world/index.qmd)
+
+How do you tell the time when the sun never sets? Start with the bells, the kitchen and the water tally in the [Daybook](world/daybook/index.qmd).
+:::
+
+::: {.path}
+![](assets/art/valley.jpg){.nolightbox}
+
+## [Atlas](atlas/index.qmd)
+
+Trace a river across the rift, then look inside a house to see where the rain goes.
+:::
+
+::: {.path}
+![](assets/art/road.jpg){.nolightbox}
+
+## [Fiction](fiction/index.qmd)
+
+A river town lies below a weatherworking guild house. A Storm Phase is coming. Meet the first novel, *The Weight of Wind*.
+:::
+:::
+
+::: {.archive}
+> “The wind does not keep what it carries, but we must.”
+
+Archivist Zawadi kin-Babu Mwangi · [Fragments of the Twilight Codex](world/twilight-codex/index.qmd)
+:::
+
+::: {.invite}
+## An open world
+
+Take a map to your gaming table. Write a story set in Birni. Translate a song from the Codex. You can share your work under [CC BY-SA 4.0](license.qmd) with credit to the original.
+
+[Download the books](downloads.qmd){.start} [About the project →](about.qmd)
 :::
 :::

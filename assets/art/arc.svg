@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 156" fill="#283d49" font-family="Georgia,serif" text-anchor="middle">
+<title>Distance along Daŋa-Hai in alama, north to south</title>
+<defs><pattern id="marks" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M0 0v9" stroke="#667561"/></pattern></defs>
+<path fill="url(#marks)" d="M30 74h420v8H30z"/>
+<path stroke="#96703b" d="M30 78h420M30 66v24m70-18v12m70-12v12m140-12v12m70-12v12m70-18v24"/>
+<g fill="#a64f35"><circle cx="42.25" cy="78" r="6"/><circle cx="240" cy="78" r="6"/><circle cx="441.6" cy="78" r="6"/></g>
+<g font-size="21"><text x="60" y="46">Cheŋ-Jiwe</text><text x="240" y="46">Birni</text><text x="414" y="46">Bwawa-Isha</text></g>
+<g font-size="17"><text x="43" y="110">175</text><text x="240" y="110">3,000</text><text x="440" y="110">5,880</text></g>
+<g font-size="13" letter-spacing="3"><text x="47" y="145">NORTH</text><text x="434" y="145">SOUTH</text></g>
+</svg>

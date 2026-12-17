@@ -1,8 +1,15 @@
 ---
 title: "About"
+description: "A guide to Roberto Bisceglie’s open planetary romance, from everyday life to the archives of the Living Edge."
 ---
 
 Project Duskara is an original science fiction setting by Roberto Bisceglie: a planetary romance in the line of Darkover and Pern, read through Ursula Le Guin's anthropology, with a solarpunk outlook.
+
+## Where to begin
+
+Start at the front door. Which way does it face? Where does a visitor leave their shoes? The answers take you from the wind outside to the rules of hospitality inside. The [Daybook](world/daybook/index.qmd) follows those connections through an ordinary day.
+
+For the long view, open the [Atlas](atlas/index.qmd) alongside the [Gazetteer](world/gazetteer/index.qmd). For the history people tell each other, read the [Twilight Codex](world/twilight-codex/index.qmd).
 
 ## The books
 
@@ -12,7 +19,7 @@ All the books change over time. Each page shows the version it comes from, and e
 
 ## How the books are made
 
-The books are written with the help of AI tools, under the author's direction and with the author's decisions on every point of the setting.
+The site illustrations are AI-assisted interpretations. The books are written with the help of AI tools, under the author's direction and with the author's decisions on every point of the setting.
 
 ## Contact
 

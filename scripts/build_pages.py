@@ -24,6 +24,8 @@ from pathlib import Path
 
 import yaml
 
+import social
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "projectduskara/projectduskara"
 RELEASES = f"https://github.com/{REPO}/releases"
@@ -205,10 +207,11 @@ def download_row(pub_id, version):
 
 # ---------------------------------------------------------------- writing
 
-def frontispiece(title, subtitle, version, date, up):
-    """The title page of the books: logo, title, subtitle, version."""
-    fm = ["---", f"pagetitle: {q(title)}", "title-block-style: none", "toc: false", "---", ""]
-    body = ["::: {.frontispiece}", f"![]({up}assets/logo.png){{.fp-mark .nolightbox fig-alt=\"Duskara\"}}", "",
+def frontispiece(title, subtitle, version, date, up, slug, description):
+    """The illustrated title page of a publication."""
+    social.card(slug, title)
+    fm = ["---", f"pagetitle: {q(title)}", *social.metadata(slug, q(description), q(title)), "title-block-style: none", "toc: false", "---", ""]
+    body = ["::: {.frontispiece}", f"![]({up}{social.plate(slug)}){{.plate .nolightbox}}", "",
             f"[{title}]{{.fp-title}}", ""]
     if subtitle:
         body += [f"[{subtitle}]{{.fp-subtitle}}", ""]
@@ -262,6 +265,7 @@ def build_book(book, section):
             "---",
             f"title: {q(page['title'])}",
             f"subtitle: {q(title)}",
+            *social.metadata(book["slug"], q(f"{page['title']} · {title}. {book['blurb']}"), q(title)),
         ]
         if book["split"] == "parts":
             fm.append("toc: false")  # novels: no table of contents in the margin
@@ -272,7 +276,7 @@ def build_book(book, section):
 
     # The index page of the book: the frontispiece of the printed book, then the contents
     subtitle = plain(str(meta["subtitle"])) if meta.get("subtitle") else ""
-    parts = [frontispiece(title, subtitle, version, meta.get("date"), "../../")]
+    parts = [frontispiece(title, subtitle, version, meta.get("date"), "../../", book["slug"], book["blurb"])]
     if update_of(meta):
         parts.append(f"::: {{.latest-change}}\nLatest change: {plain(str(update_of(meta)))}\n:::\n")
     parts.append(f"::: {{.book-downloads}}\nDownload the whole book: {download_row(book['id'], version)}\n:::\n")
@@ -339,12 +343,12 @@ def build_atlas(cfg):
             subprocess.run(["pdftoppm", "-f", str(p), "-l", str(p), "-r", "60", "-jpeg",
                             "-jpegopt", "quality=82", "-singlefile", str(pdf), str(stem)], check=False)
             if stem.with_suffix(".jpg").exists():
-                previews.append(f"img/{stem.name}.jpg")
+                previews.append((p, f"img/{stem.name}.jpg"))
 
     text = [
-        frontispiece("Duskara Illustrated", "The Atlas and the Plates", version, meta.get("latest_update"), "../"),
-        "The book of drawings of Duskara: the atlas sheets of the Living Edge, built as data from the Gazetteer, "
-        "and the plates of houses, settlements and terrain. It comes in two editions.\n",
+        frontispiece("Duskara Illustrated", "The Atlas and the Plates", version, meta.get("latest_update"), "../", "atlas", "Maps of the Living Edge and drawings of the houses, settlements and terrain of Duskara."),
+        "Follow the main Whisper Road from Cheŋ-Jiwe to Bwawa-Isha. The maps use distances from the [Gazetteer](../world/gazetteer/index.qmd). "
+        "The plates take you closer, from the shape of a settlement to the slope of a roof.\n",
         "::: {.book-downloads}",
         f"Download: [screen edition (PDF)]({screen}) · [print edition, for black and white printers (PDF)]({printed})",
         ":::",
@@ -352,15 +356,17 @@ def build_atlas(cfg):
     ]
     if previews:
         text.append("::: {.atlas-previews}")
-        for p in previews:
-            text += [f"![]({p}){{group=\"atlas\"}}", ""]
+        for number, p in previews:
+            text += [f"![Duskara Illustrated · p. {number}]({p}){{group=\"atlas\"}}", ""]
         text.append(":::")
     write(out / "index.qmd", "\n".join(text))
     return {"title": "Duskara Illustrated", "version": version, "screen": screen, "print": printed, "meta": meta}
 
 
 def build_list(section, title, intro, built, empty):
-    lines = ["---", f"title: {q(title)}", "---", "", intro, ""]
+    social.card(section, title)
+    lines = ["---", f"title: {q(title)}", *social.metadata(section, q(intro), q(title)),
+             "---", "", f"![](../{social.plate(section)}){{.plate .nolightbox}}", "", intro, ""]
     if not built:
         lines.append(empty)
     for b in built:
@@ -373,6 +379,7 @@ def build_downloads(world, fiction, atlas):
     lines = [
         "---",
         "title: Downloads",
+        "description: Read offline or adapt the books of Project Duskara. Find current editions and earlier releases.",
         "---",
         "",
         "Every book comes as PDF, EPUB, ODT and Markdown. All past versions are on the "
@@ -401,17 +408,18 @@ def copy_fonts():
 
 def main():
     copy_fonts()
+    social.card("duskara", "Project Duskara")
     cfg = yaml.safe_load((ROOT / "books.yml").read_text(encoding="utf-8"))
     world = [b for b in (build_book(x, "world") for x in cfg.get("world", [])) if b]
     fiction = [b for b in (build_book(x, "fiction") for x in cfg.get("fiction", [])) if b]
     atlas = build_atlas(cfg["illustrated"]) if cfg.get("illustrated") else None
 
     build_list("world", "The World",
-               "The reference books of Duskara. Read them here chapter by chapter, or download them whole.",
+               "Start with the Daybook for a meal in a family courtyard, the Gazetteer for a journey or the Compendium for the planet as a whole.",
                world, "")
     build_list("fiction", "Fiction",
-               "Novels set on Duskara. Each one goes on the site when it is complete.",
-               fiction, "*The first novel, The Weight of Wind, is in its final proof.*")
+               "Stories of the people who live along the narrow strip between daylight and ice. Read each novel here as it is released.",
+               fiction, "## The Weight of Wind\n\nThe weatherworkers live above the river town. When a Storm Phase comes, the people below have to live with the decisions made up the hill.\n\n*In final proof.* While you wait, read about [life between bells](../world/daybook/index.qmd).")
     build_downloads(world, fiction, atlas)
 
     sidebars = {"website": {"sidebar": [b["sidebar"] for b in world + fiction]}}
