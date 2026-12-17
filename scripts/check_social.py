@@ -1,7 +1,7 @@
 """Check rendered share cards using the existing build dependencies."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from PIL import Image
 
@@ -26,11 +26,17 @@ def check(root):
         parser = Metadata()
         parser.feed(page.read_text(encoding="utf-8").split("</head>", 1)[0])
         tags = parser.tags
-        for key in ("og:title", "og:description", "og:image", "og:image:alt",
+        for key in ("og:type", "og:url", "og:image:type", "og:title", "og:description", "og:image", "og:image:alt",
                     "twitter:title", "twitter:description", "twitter:image"):
             if not tags.get(key):
                 raise ValueError(f"{page}: missing {key}")
         url = urlparse(tags["og:image"])
+        relative = page.relative_to(root).as_posix()
+        if page.name == "index.html":
+            relative = relative[:-len("index.html")]
+        if (tags["og:url"] != "https://projectduskara.com/" + quote(relative)
+                or tags["og:type"] != "website" or tags["og:image:type"] != "image/jpeg"):
+            raise ValueError(f"{page}: invalid Open Graph page or image type")
         if (url.scheme != "https" or url.netloc != "projectduskara.com"
                 or tags["twitter:image"] != tags["og:image"]
                 or tags.get("twitter:card") != "summary_large_image"):

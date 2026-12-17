@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: python3 scripts/complete_graph.py
   render:
     - index.qmd
     - about.qmd
