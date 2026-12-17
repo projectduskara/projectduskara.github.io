@@ -10,3 +10,6 @@
 /fiction/
 /atlas/
 /downloads.qmd
+/assets/social/
+
+__pycache__/

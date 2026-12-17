@@ -19,37 +19,37 @@ world:
     source: upstream/sources/duskara_compendium/duskara_compendium.md
     slug: compendium
     split: 1
-    blurb: The setting book. How the planet, its people and their institutions work.
+    blurb: "Why does a world with energy to spare keep its machines running for generations? Begin with the colony ship and the limits of what it carried."
 
   - id: duskaran_gazetteer
     source: upstream/sources/worldbuilding/duskaran_gazetteer.md
     slug: gazetteer
     split: 1
-    blurb: The places of the Living Edge, with distances, roads, wind and storms.
+    blurb: "Count the kilometres along the Whisper Road. Find the next town, its water supply and the storms that reach it."
 
   - id: duskaran_daybook
     source: upstream/sources/worldbuilding/duskaran_daybook.md
     slug: daybook
     split: 1
-    blurb: Everyday life. Light, food, manners, rites, public life and courtship.
+    blurb: "Step inside a house, sit down to a meal and learn what a guest owes the household."
 
   - id: duskaran_language_handbook
     source: upstream/sources/worldbuilding/duskaran_language_handbook.md
     slug: language
     split: 1
-    blurb: Duskaran Creole. Sounds, grammar and vocabulary.
+    blurb: "Listen for the languages of Earth in Duskaran Creole. Learn how to build a sentence of your own."
 
   - id: duskaran_names_guidelines
     source: upstream/sources/worldbuilding/duskaran_names_guidelines.md
     slug: names
     split: 1
-    blurb: How a Duskaran name is made, and what it tells about a person.
+    blurb: "Read a family history in the parts of a name, then choose a name for someone in your own story."
 
   - id: fragments_of_the_twilight_codex
     source: upstream/sources/fragments_of_the_twilight_codex/fragments_of_the_twilight_codex.md
     slug: twilight-codex
     split: 2
-    blurb: In-world records, myths and songs, as the Archivists keep them.
+    blurb: "Read the records, songs and conflicting memories that survived the journey from Earth and eight centuries on Duskara."
 
 fiction:
   - id: the_weight_of_wind

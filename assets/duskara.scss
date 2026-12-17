@@ -1,21 +1,21 @@
 /*-- scss:defaults --*/
 
 // Duskara trade dress, as in the books (typst-template.typ and _brand.yml of the sources):
-// parchment page, charcoal text, no colour accent; Pretoria for titles and chapter titles,
+// parchment page, charcoal text, earth accents; Pretoria for titles and chapter titles,
 // Rakkas for section headings, Maitree for the text; tables without rules, with grey bands;
 // thin grey rules.
 $parchment: #f8f5ef;
-$charcoal: #333333;
+$charcoal: #292825;
 $ink: #222222;
 $rule: #9a9a9a;
 $band: #f0f0f0;            // luma(240), the band of the tables
-$quiet: #6b6b6b;
+$quiet: #615d57;
 
 $body-bg: $parchment;
 $body-color: $charcoal;
 $primary: $ink;
 $secondary: $quiet;
-$link-color: $ink;
+$link-color: #963f29;
 $link-decoration: underline;
 $link-hover-color: #000000;
 
@@ -29,13 +29,13 @@ $line-height-base: 1.7;
 
 $navbar-bg: $parchment;
 $navbar-fg: $ink;
-$navbar-hl: #000000;
-$footer-bg: $parchment;
-$footer-fg: $quiet;
+$navbar-hl: #963f29;
+$footer-bg: #283d49;
+$footer-fg: $parchment;
 
 $sidebar-bg: $parchment;
 $sidebar-fg: $charcoal;
-$sidebar-hl: #000000;
+$sidebar-hl: #963f29;
 $border-color: #d9d4ca;
 $code-bg: $band;
 $table-border-color: transparent;
@@ -137,24 +137,77 @@ main.content .book-downloads p, main.content .latest-change p { text-align: cent
   img { width: 100%; border: 0.5px solid $rule; }
 }
 
-// Home page
-.doors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1.5rem;
-  margin: 2.5rem 0 1rem;
-  .door {
-    border-top: 0.5px solid $rule;
-    padding-top: 0.75rem;
-    h3 { margin-top: 0; }
-    h3 a { color: $ink; text-decoration: none; }
-
-  }
-}
-
-// Sidebar of the books
 .sidebar-navigation .sidebar-item-text { font-size: 0.95rem; }
 .sidebar-title { font-family: "Pretoria", "Rakkas", Georgia, serif; font-weight: 700; }
 .sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-family: "Rakkas", Georgia, serif; }
 
-main.content .doors p { text-align: left; hyphens: manual; }
+.nav-footer a { color: $parchment; }
+.navbar .nav-link { font-family: $font-family-base; font-weight: 600; font-size: .95rem; }
+.navbar-title, .quarto-title h1.title, .frontispiece .fp-title { font-weight: 400; }
+main.content .frontispiece .fp-subtitle { font: 400 1.25rem/1.4 $font-family-base; }
+main.content .plate { width: 100%; height: clamp(10rem, 22vw, 17rem); object-fit: cover; }
+.frontispiece { margin-top: 1rem; }
+.frontispiece .plate { object-position: 70% 42%; }
+main.content:has(.edge) { max-width: none; margin: 0; padding: 0; }
+main.content .edge {
+  color: #283d49;
+  p { text-align: left; hyphens: manual; }
+  h2 { margin: .25em 0; color: #283d49; font-size: 2rem; }
+  a { text-underline-offset: .22em; }
+  .rubric { font: 700 .75rem/1.5 $font-family-base; letter-spacing: .15em; color: #903e26; text-transform: uppercase; }
+  .start {
+    background: #893b26; color: #fffaf0; text-decoration: none; display: inline-block;
+    padding: .65rem 1.1rem; margin-right: 1rem; font-size: .95rem;
+    &:hover, &:focus { background: #283d49; }
+  }
+  .horizon {
+    position: relative; isolation: isolate; display: grid; align-items: center;
+    min-height: clamp(27rem, 35vw, 42rem); border-bottom: 2px solid #c59350;
+    > p { margin: 0; position: absolute; inset: 0; z-index: -2; }
+    img { width: 100%; height: 100%; object-fit: cover; object-position: 85% center; }
+    &::before { content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, #f8f5ef 0%, rgba(248,245,239,.94) 21%, rgba(248,245,239,.88) 41%, transparent 65%); }
+  }
+  .mast {
+    padding: 2.5rem 0; margin-left: max(5%, calc(50% - 34rem)); width: min(43%, 33rem);
+    h1 { font-size: clamp(2.6rem, 4.3vw, 4.5rem); margin: 0; line-height: 1.1; color:#253944; font-weight:400; }
+    h1 + p { font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height:1.55; margin: 1.25rem 0 1.8rem; max-width: 22em; }
+    p:last-child { margin: 0; font-weight: 600; font-size: .95rem; }
+  }
+  .arrival, .paths { max-width: 68rem; width: 90%; margin: 0 auto; display: grid; }
+  .arrival { grid-template-columns: 1.25fr 1fr; gap: 7%; align-items: center; padding: 3.5rem 0 2.5rem; }
+  .story p:first-child { margin: 0; }
+  .route { padding: 1.6rem 0; border-block: 1px solid #c59350; }
+  .route p, .archive p, .invite p { text-align: center; margin: 0; }
+  .route p { font-size: .9rem; }
+  .route img { width: 100%; margin: .5rem 0 1rem; }
+  .paths { grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem; }
+  .path img { aspect-ratio: 1.85; object-fit: cover; width: 100%; }
+  .path h2 a { color: #283d49; text-decoration: none; &:hover { text-decoration: underline; } }
+  .archive { background: #283d49; color: $parchment; padding: 3rem 6%; font-size: .94rem;
+    a { color: #ffd298; }
+    blockquote { color: inherit; border: 0; font: 400 clamp(1.4rem, 2.6vw, 2.3rem)/1.3 $headings-font-family; padding: 0; }
+  }
+  .invite { text-align: center; padding: 3rem 5%; max-width: 49rem; margin: auto; }
+  .invite p { margin: 1rem 0; }
+  @media (max-width: 850px) {
+    .horizon { display: block; min-height: 0; }
+    .horizon > p { position: static; height: clamp(12rem, 44vw, 20rem); }
+    .horizon::before { display: none; }
+    .mast { width: 90%; padding: 1.6rem 0; }
+    .arrival, .paths { grid-template-columns: 1fr; gap: 1.5rem; max-width: 34rem; }
+    .arrival { padding: 2rem 0; }
+    .start { margin: .35rem .7rem .35rem 0; }
+    .mast a, .invite a { display: inline-block; }
+  }
+}
+main.content:has(.edge) {
+  grid-column: screen-start / screen-end;
+  > #title-block-header { display: none; }
+}
+@media (max-width: 575px) {
+  .navbar .navbar-title { font-size: clamp(.85rem, 3.9vw, 1.15rem); }
+  .navbar .navbar-logo { max-height: 24px; }
+  .navbar .navbar-brand { margin-right: 0; }
+  main.content .edge .mast .rubric { font-size: .65rem; letter-spacing: .1em; }
+}
