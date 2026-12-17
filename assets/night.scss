@@ -1,0 +1,25 @@
+/*-- scss:defaults --*/
+$night: true;
+
+/*-- scss:rules --*/
+html { color-scheme: dark; }
+.navbar-logo { filter: invert(1); }
+main.content .edge {
+  color: $body-color;
+  h2, .mast h1, .path h2 a { color: $ink; }
+  .rubric { color: $link-color; }
+  .start {
+    background: $link-color;
+    color: $body-bg;
+    &:hover, &:focus { background: $ink; }
+  }
+  .horizon::before {
+    background: linear-gradient(90deg, $body-bg, rgba($body-bg,.96) 25%,
+                                rgba($body-bg,.9) 43%, transparent 69%);
+  }
+  .route img { filter: invert(1) hue-rotate(180deg); }
+}
+.navbar .navbar-nav .nav-link {
+  color: $ink;
+  &:hover, &:focus, &.active { color: $link-color; }
+}

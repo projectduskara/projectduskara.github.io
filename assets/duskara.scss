@@ -4,20 +4,21 @@
 // parchment page, charcoal text, earth accents; Pretoria for titles and chapter titles,
 // Rakkas for section headings, Maitree for the text; tables without rules, with grey bands;
 // thin grey rules.
+$night: false !default;
 $parchment: #f8f5ef;
-$charcoal: #292825;
-$ink: #222222;
-$rule: #9a9a9a;
-$band: #f0f0f0;            // luma(240), the band of the tables
-$quiet: #615d57;
+$charcoal: if($night, #e2ded5, #292825);
+$ink: if($night, #fff3dd, #222222);
+$rule: if($night, #627784, #9a9a9a);
+$band: if($night, #243640, #f0f0f0);
+$quiet: if($night, #b9c5cb, #615d57);
 
-$body-bg: $parchment;
+$body-bg: if($night, #14232c, $parchment);
 $body-color: $charcoal;
 $primary: $ink;
 $secondary: $quiet;
-$link-color: #963f29;
+$link-color: if($night, #ffbc87, #963f29);
 $link-decoration: underline;
-$link-hover-color: #000000;
+$link-hover-color: if($night, #ffffff, #000000);
 
 $font-family-base: "Maitree", Georgia, serif;
 $font-family-sans-serif: "Maitree", Georgia, serif;
@@ -27,16 +28,16 @@ $headings-color: $ink;
 $font-size-base: 1.05rem;
 $line-height-base: 1.7;
 
-$navbar-bg: $parchment;
+$navbar-bg: $body-bg;
 $navbar-fg: $ink;
-$navbar-hl: #963f29;
+$navbar-hl: $link-color;
 $footer-bg: #283d49;
 $footer-fg: $parchment;
 
-$sidebar-bg: $parchment;
+$sidebar-bg: $body-bg;
 $sidebar-fg: $charcoal;
-$sidebar-hl: #963f29;
-$border-color: #d9d4ca;
+$sidebar-hl: $link-color;
+$border-color: if($night, #435a66, #d9d4ca);
 $code-bg: $band;
 $table-border-color: transparent;
 $hr-border-color: $rule;
@@ -210,4 +211,9 @@ main.content:has(.edge) {
   .navbar .navbar-logo { max-height: 24px; }
   .navbar .navbar-brand { margin-right: 0; }
   main.content .edge .mast .rubric { font-size: .65rem; letter-spacing: .1em; }
+}
+// Leave room for search and the theme switch on narrow phones.
+@media (max-width: 360px) {
+  .navbar .navbar-logo { display: none; }
+  .navbar .navbar-title { font-size: .79rem; }
 }
