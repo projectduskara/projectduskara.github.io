@@ -1,9 +1,25 @@
 ---
 title: "About"
-description: "A guide to Roberto Bisceglie’s open planetary romance, from everyday life to the archives of the Living Edge."
+description: "Roberto Bisceglie on why he created Duskara and where to begin exploring the Living Edge."
 ---
 
-Project Duskara is an original science fiction setting by Roberto Bisceglie: a planetary romance in the line of Darkover and Pern, read through Ursula Le Guin's anthropology, with a solarpunk outlook.
+Project Duskara is an open science fiction setting by Roberto Bisceglie. It draws on the tradition of planetary romance, the anthropology of Ursula K. Le Guin and the practical optimism of solarpunk.
+
+## Why I created Duskara
+
+I was seventeen when I discovered *Darkover*. I devoured Marion Zimmer Bradley’s books. What stayed with me was the pleasure of following a question all the way from the climate of a planet to the way a family lived.
+
+In 2014, Bradley’s daughter, Moira Greyland, came forward with an account of the sexual abuse she had suffered at her mother’s hands. I couldn’t make sense of what that meant to me as a reader by telling myself to separate the art from the artist. I had learned too much about writing science fiction from her books to know where her influence ended.
+
+I still loved planetary romance. I wanted to write it. How much of what I’d taken for granted about the genre would I choose to keep if I had to build a world myself?
+
+Take psychic gifts. I loved the idea that, over generations, human beings might develop new senses in response to an unfamiliar world. But why should a family that passes on a gift also pass on the right to rule?
+
+On Duskara, when a child first shows a gift for weatherworking, the family has cause both to celebrate and to grieve. The guild will teach their child to work with the wind. Who will look after them when the work takes its toll?
+
+That’s where Duskara began for me. I wanted to feel that wonder again, and this time I wanted a say in what came with it.
+
+[Read my original essay, *Breaking Free from Problematic Legacies*](https://zotiquest.substack.com/p/breaking-free-from-problematic-legacies) · *Designing Duskara*, 24 November 2025
 
 ## Where to begin
 
