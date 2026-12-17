@@ -15,11 +15,11 @@ def plate(slug):
     return f"assets/art/{ART.get(slug, 'edge')}.jpg"
 
 
-def card(slug, title):
+def card(slug, title, artwork=None):
     target = ROOT / "assets" / "social" / f"{slug}.jpg"
     target.parent.mkdir(exist_ok=True)
     canvas = Image.new("RGB", (1200, 630), "#283d49")
-    with Image.open(ROOT / plate(slug)) as art:
+    with Image.open(artwork or ROOT / plate(slug)) as art:
         canvas.paste(ImageOps.fit(art, (1200, 416), centering=(0.7, 0.4)))
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 416, 1200, 421), fill="#c59350")

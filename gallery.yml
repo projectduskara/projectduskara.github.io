@@ -1,0 +1,60 @@
+everyday:
+  heading: Everyday Life and Landscapes
+  rows: [2, 2, 2, 3]
+  works:
+    - title: The Sail Tender
+      alt: A man in a patched ochre jacket holds a coil of rope beneath a sail.
+      caption: On a Whisper Road carriage, the wind wears away at rope and cloth alike. Look at the loose fibres on the line and the stitches at the tender’s elbow.
+    - title: Braiding in the Courtyard
+      alt: A woman in an orange headwrap braids a younger woman’s hair in a patch of sunlight.
+      caption: The walls of the compound keep the wind out of the courtyard. Here there’s time to sit together for as long as it takes to finish the braids.
+    - title: The Growing Quarter
+      alt: A busy street winds between low houses and tall round towers lit green from within.
+      caption: From the road, you can see the crops growing high above the roofs. At street level the growing quarter is all steps, stalls and people on their way home.
+    - title: The Storm Wall
+      alt: A dark shelf of cloud trails long curtains of rain over a tawny plain.
+      caption: At the dayward edge of the twilight belt, the Storm Wall fills the sky. Each grey streak beneath the clouds is a downpour.
+    - title: The Weirs of Liko-Luŋga
+      alt: Fishers work waist-deep beside long rows of stakes in copper-coloured water.
+      caption: At Liko-Luŋga the fishers set their weirs across the Luŋga-Hanga at an angle. The current guides the fish into the traps.
+    - title: Under the Night
+      alt: Workers lean over beds of luminous blue-green crops in a vast cavern.
+      caption: Deep beneath the night side, the Deepkin tend their crops by the light the crops themselves give off.
+    - title: The Cricket Seller
+      alt: A smiling vendor offers a handful of crickets over a broad pan at a market stall.
+      caption: At the market in Tafki-Kuu, the cricket seller reaches across the pan. What will a handful cost today?
+    - title: The First Yes
+      alt: Two people smile at one another, their hands meeting at the knot of a cloth bundle.
+      caption: He offers to carry part of her load. She lets him. On Duskara, that is how a courtship can begin.
+    - title: The Wind Caravan
+      alt: A line of sledges with ochre sails streams across a white salt flat.
+      caption: Out on the salt flats the caravan spreads its sails. The same wind that frays the sail tender’s ropes carries passengers and freight across the salt.
+gifts:
+  heading: The Gifts
+  rows: [4]
+  works:
+    - title: The Beastwalker
+      alt: A woman and a winged serpent lean out over a cliff, both looking to the left.
+      caption: On the cliffs of Birni, a Beastwalker and her serpent turn their heads at the same instant. Whatever caught their attention lies just beyond the frame.
+    - title: The Shadow Walker
+      alt: A blindfolded apprentice climbs a dark passage with one hand against the rock.
+      caption: Blindfolded in the Deep Roads, the apprentice feels for changes in the warmth of the stone and listens for the echo of her own steps.
+    - title: The Water Finder
+      alt: A kneeling man draws a white line on bare rock as others watch.
+      caption: The Water Finder follows a vein of water beneath the rock. A stick of chalk lets the digging crew follow it too.
+    - title: The Weatherworker
+      alt: A woman lifts her face above the heads of windblown grain.
+      caption: She feels the current on her face. Watch the grain around her to see where she turns the wind.
+guild:
+  heading: The Weatherworkers’ Guild of Bantay-Hanga
+  rows: [3]
+  works:
+    - title: The Nightward Tower
+      alt: A figure stands atop a stone tower while a team braces against a taut rope below.
+      caption: Kibo steers the wind from the nightward tower. Down on the ground, Sura and the recruits put their weight on the rope.
+    - title: The Grounding Chamber
+      alt: Six people sit barefoot in a circle on the stone floor of a dim chamber.
+      caption: Beneath the Guild courtyard, Amani gives the five Newly Called their first lesson. Riziki closes her eyes. A thread of warmer air slips through a crack.
+    - title: The Archivist
+      alt: An archivist works by lamplight at a wooden bench lined with stacks of slate.
+      caption: Faraji cuts the observations from the towers into slate. The wooden clamp Dabo made holds the tablet steady under the engraving tool.

@@ -217,3 +217,33 @@ main.content:has(.edge) {
   .navbar .navbar-logo { display: none; }
   .navbar .navbar-title { font-size: .79rem; }
 }
+
+// Match each column to its aspect ratio so the original edges stay visible.
+main.content:has(.art-gallery) { max-width: 76rem; width: calc(100% - 2rem); margin-inline: auto; }
+.art-gallery {
+  max-width: 76rem;
+  margin: 0 auto;
+  .art-row { display: flex; gap: 1.6rem; margin-bottom: 1.8rem; }
+  .art-print p { text-align: left; }
+  .art-print { flex: 9 1 0; min-width: 0; font-size: .94rem; }
+  .portrait { flex-grow: 4; }
+  .quarto-figure, figure, figure p { margin: 0; }
+  img { width: 100%; height: auto; cursor: zoom-in; }
+  .portrait img { aspect-ratio: 2 / 3; }
+  .landscape img { aspect-ratio: 3 / 2; }
+  figcaption {
+    font: 1.35rem/1.2 $headings-font-family;
+    color: $link-color;
+    margin: .85rem 0 .45rem;
+    text-align: left;
+  }
+  @media (max-width: 991px) {
+    .art-row { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .landscape { grid-column: span 2; }
+    .portrait:first-child:has(+ .landscape) { grid-column: span 2; max-width: 25rem; margin-inline: auto; }
+  }
+  @media (max-width: 575px) {
+    .art-row { display: block; }
+    .art-print { margin-bottom: 2rem; }
+  }
+}
