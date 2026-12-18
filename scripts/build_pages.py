@@ -377,6 +377,37 @@ def build_list(section, title, intro, built, empty):
     write(ROOT / section / "index.qmd", "\n".join(lines))
 
 
+def build_fiction(catalogue, published):
+    """Keep the introductions visible before and after each book ships."""
+    releases = {item["book"]["id"]: item for item in published}
+    sections = []
+    for number, book in enumerate(catalogue, 1):
+        slug = book["slug"]
+        cover = f"../assets/covers/{book['id']}_cover.webp"
+        status = book["status"]
+        links = ""
+        if book["id"] in releases:
+            status = "Published"
+            version = releases[book["id"]]["version"]
+            links = f"[Read online]({slug}/index.qmd){{.read-novel}}"
+            if version:
+                files = dict(files_of(book["id"], version))
+                links += f" · [EPUB]({files['EPUB']}) · [PDF]({files['PDF']})"
+        elif book.get("preview"):
+            status = "Preview available"
+            links = f"[Read the first chapter]({book['preview']}){{.read-novel}}"
+        sections.extend([
+            f":::: {{.novel .{'reverse' if number % 2 == 0 else 'forward'}}}", "",
+            f'![]({cover}){{.lightbox fig-alt="{book["cover_alt"]}"}}', "",
+            "::: {.synopsis}", "", f"[Book {number} · {status}]{{.edition}}", "",
+            f"## {book['title']} {{#{slug}}}", "", book["synopsis"].strip(), "",
+            links, "", ":::", "", "::::", "",
+        ])
+    template = (ROOT / "_fiction.qmd").read_text(encoding="utf-8")
+    write(ROOT / "fiction/index.qmd", template.replace("<!-- novels -->", "\n".join(sections)))
+    social.card("fiction", "Fiction")
+
+
 def build_downloads(world, fiction, atlas):
     lines = [
         "---",
@@ -421,9 +452,7 @@ def main():
     build_list("world", "The World",
                "Start with the Daybook for a meal in a family courtyard, the Gazetteer for a journey or the Compendium for the planet as a whole.",
                world, "")
-    build_list("fiction", "Fiction",
-               "Stories of the people who live along the narrow strip between daylight and ice. Read each novel here as it is released.",
-               fiction, "## The Weight of Wind\n\nThe weatherworkers live above the river town. When a Storm Phase comes, the people below have to live with the decisions made up the hill.\n\n*In final proof.* While you wait, read about [life between bells](../world/daybook/index.qmd).")
+    build_fiction(cfg.get("fiction", []), fiction)
     build_downloads(world, fiction, atlas)
 
     sidebars = {"website": {"sidebar": [b["sidebar"] for b in world + fiction]}}

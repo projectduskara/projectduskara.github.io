@@ -1,0 +1,44 @@
+---
+title: Fiction
+description: "Ordinary lives on an extraordinary world."
+page-layout: full
+toc: false
+anchor-sections: false
+css: ../assets/fiction.css
+image: /assets/social/fiction.jpg
+image-alt: "The river valley of Liko-Luŋga and the cliffs of Birni"
+open-graph:
+  image-alt: "The river valley of Liko-Luŋga and the cliffs of Birni"
+  image-width: 1200
+  image-height: 630
+---
+
+::: {.novels}
+By the time these stories begin, people have lived on Duskara for eight hundred years. They know how to build a house against the wind, how to bring a boat home through a storm, how to grow grain in the twilight.
+
+They’re still working out how much they owe one another.
+
+Start with [*The Weight of Wind*](#the-weight-of-wind). You can leave the *Compendium* on the shelf.
+
+<!-- novels -->
+
+## Beyond the novels
+
+::: {.places}
+::: {.place}
+### The river and the scarp
+
+Follow the path from [Liko-Luŋga to Bantay-Hanga](../world/gazetteer/06-local-sheets.qmd). Step inside the [grounding chamber](../gallery.qmd#guild) where Riziki takes her first lesson, or find out [how the Gifts work](../world/compendium/06-psychic-abilities.qmd).
+:::
+
+::: {.place}
+### The cliffs of Birni
+
+Find [Birni in the Gazetteer](../world/gazetteer/05-regions.qmd#birni), meet [a Beastwalker and her serpent](../gallery.qmd#gifts), or learn [what it means to let someone carry your load](../world/daybook/16-courtship.qmd).
+:::
+:::
+
+## Reading and sharing
+
+As each novel is published, you’ll be able to read it here for free or [download a copy](../downloads.qmd). The [project licence](../license.qmd) explains how to share and adapt the work.
+:::

@@ -19,8 +19,13 @@ def card(slug, title, artwork=None):
     target = ROOT / "assets" / "social" / f"{slug}.jpg"
     target.parent.mkdir(exist_ok=True)
     canvas = Image.new("RGB", (1200, 630), "#283d49")
-    with Image.open(artwork or ROOT / plate(slug)) as art:
-        canvas.paste(ImageOps.fit(art, (1200, 416), centering=(0.7, 0.4)))
+    if slug == "fiction":
+        for x, name in [(0, "the_weight_of_wind"), (600, "the_shape_of_wings")]:
+            with Image.open(ROOT / "assets/covers" / f"{name}_cover.webp") as art:
+                canvas.paste(ImageOps.fit(art, (600, 416), centering=(0.5, 0.65)), (x, 0))
+    else:
+        with Image.open(artwork or ROOT / plate(slug)) as art:
+            canvas.paste(ImageOps.fit(art, (1200, 416), centering=(0.7, 0.4)))
     draw = ImageDraw.Draw(canvas)
     draw.rectangle((0, 416, 1200, 421), fill="#c59350")
     fonts = ROOT / "fonts"
