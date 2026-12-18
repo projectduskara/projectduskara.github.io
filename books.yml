@@ -56,13 +56,33 @@ fiction:
     source: upstream/sources/fiction/the_weight_of_wind/the_weight_of_wind.md
     slug: the-weight-of-wind
     split: parts
-    blurb: A river town and the weatherworking guild house above it live through a Storm Phase.
+    title: The Weight of Wind
+    status: Final proofreading
+    cover_alt: Two travellers on a steep path above the fields and winding river of Liko-Luŋga.
+    blurb: A young fisher leaves the river to learn weatherworking as a storm gathers over her home.
+    synopsis: |
+      Riziki knows where the fish shelter and how to bring a boat ashore. Lately she’s begun to feel the currents in the air as clearly as she feels them in the river.
+
+      Her family has packed her things.
+
+      Up the scarp at Bantay-Hanga, Faraji searches the guild archives for an account of a storm that struck nearly two centuries ago. Down in the valley, Makena has to decide how much protection to ask of the weatherworkers.
+
+      The town has entrusted her with its grain. One of the people who’ll have to stand against the storm is the man she loves.
 
   - id: the_shape_of_wings
     source: upstream/sources/fiction/the_shape_of_wings/the_shape_of_wings.md
     slug: the-shape-of-wings
     split: parts
-    blurb: A Beastwalker of Birni mourns his wind serpent.
+    title: The Shape of Wings
+    status: In revision
+    cover_alt: Two people watch a wind serpent glide above the lake from a stone parapet in Birni.
+    blurb: In Birni, a weatherworker and a Beastwalker come to know each other on the cliffs above the lake.
+    synopsis: |
+      On the cliffs of Birni, Diwa still signals a turn with his fingers. There’s no longer a wind serpent to answer.
+
+      Riziki has come to review the city’s weatherworking practices. She asks to see where the cold falls. From behind the wall, the ledges look bare. A Beastwalker down there is still making marks. She arranges to stand where he stands.
+
+      In the years since the storm at Liko-Luŋga, Riziki has grown good at her work. Diwa is learning to live with the silence in his head. Neither expected to fall in love.
 
 illustrated:
   id: duskara_illustrated

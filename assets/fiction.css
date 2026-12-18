@@ -1,0 +1,52 @@
+main.content:has(.novels) {
+  max-width: 64rem;
+  margin-inline: auto;
+  width: calc(100% - 2rem);
+}
+main.content:has(.novels) #title-block-header { margin-bottom: 1.25rem; }
+main.content:has(.novels) .description { font-style: italic; }
+main.content .novels p { text-align: left; hyphens: none; }
+.novels > p, .novels > section > p { max-width: 42rem; }
+.novels .novel, .novels .places {
+  display: grid;
+  grid-template-columns: 39fr 61fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.novels .novel {
+  border-top: 1px solid var(--bs-border-color);
+  margin-block: 2rem;
+  padding-top: 2rem;
+}
+.novels .reverse { grid-template-columns: 61fr 39fr; }
+.novels .reverse > :first-child { order: 2; }
+.novels .novel img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  cursor: zoom-in;
+  box-shadow: 0 .45rem 1rem #0002;
+}
+.novels .novel > p, .novels .novel p:last-child { margin-bottom: 0; }
+.novels .edition {
+  font: 600 .78rem/1.5 Maitree, serif;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  color: var(--bs-link-color);
+}
+.novels .novel h2 {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: none;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  scroll-margin-top: 8rem;
+}
+.novels .places { grid-template-columns: 1fr 1fr; align-items: start; }
+.novels .places h3 { margin-top: .5rem; }
+.novels .read-novel { font-weight: bold; }
+@media (max-width: 50rem) {
+  main.content:has(.novels) { width: auto; max-width: 34rem; }
+  .novels .novel, .novels .places { grid-template-columns: 1fr; gap: 1.25rem; }
+  .novels .reverse > :first-child { order: initial; }
+  .novels .novel > :first-child { max-width: 20rem; margin-inline: auto; }
+}
